@@ -5,6 +5,7 @@ import {
   ChevronRight,
   FileText,
   FolderUp,
+  GraduationCap,
   Menu,
   MessageSquarePlus,
   Send,
@@ -20,6 +21,7 @@ import DocumentTree from './components/DocumentTree';
 import PasswordGate from './components/PasswordGate';
 import SetupDiagnostics from './components/SetupDiagnostics';
 import SettingsModal, { loadSettings } from './components/SettingsModal';
+import QuizModal from './components/QuizModal';
 import type {
   ChatResponse,
   ChatSettings,
@@ -139,6 +141,7 @@ export default function Home() {
   const [isResizing, setIsResizing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [quizOpen, setQuizOpen] = useState(false);
   const [diagnostics, setDiagnostics] = useState<DiagnosticsResult | null>(null);
   const [settings, setSettings] = useState<ChatSettings>(DEFAULT_SETTINGS);
   const [expandedSources, setExpandedSources] = useState<Set<number>>(new Set());
@@ -737,6 +740,16 @@ export default function Home() {
           </div>
         )}
 
+        {/* Quiz Modal */}
+        <QuizModal
+          key={quizOpen ? 'quiz-open' : 'quiz-closed'}
+          isOpen={quizOpen}
+          onClose={() => setQuizOpen(false)}
+          settings={settings}
+          scope={retrievalScope(selectedDocIds, documents.map((d) => d.id), documentsLoaded)}
+          scopeLabel={searchScope}
+        />
+
         {/* Settings Modal */}
         <SettingsModal
           key={settingsOpen ? 'open' : 'closed'}
@@ -905,6 +918,13 @@ export default function Home() {
               title="New Chat"
             >
               <MessageSquarePlus className="w-5 h-5 text-slate-600" />
+            </button>
+            <button
+              onClick={() => setQuizOpen(true)}
+              className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+              title="Quiz me on the selected documents"
+            >
+              <GraduationCap className="w-5 h-5 text-slate-600" />
             </button>
             <button
               onClick={() => setSettingsOpen(true)}
